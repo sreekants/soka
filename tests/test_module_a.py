@@ -9,16 +9,16 @@ import pytest
 
 
 @pytest.fixture
-def LinguaPrimae():
+def lingua_primae():
     """Importable shortcut for the LinguaPrimae module."""
     return importlib.import_module("soka.LinguaPrimae")
 
 
-def test_module_loads(LinguaPrimae):
-    assert LinguaPrimae is not None
+def test_module_loads(lingua_primae):
+    assert lingua_primae is not None
 
 
-def test_module_exposes_atomic_type(LinguaPrimae):
+def test_module_exposes_atomic_type(lingua_primae):
     """The LanguageAtomic / AtomicType primitives should be accessible."""
-    assert hasattr(LinguaPrimae, "AtomicType")
-    assert hasattr(LinguaPrimae, "LanguageAtomic")
+    assert hasattr(lingua_primae, "AtomicType")
+    assert hasattr(lingua_primae, "LanguageAtomic")

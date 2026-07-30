@@ -137,8 +137,8 @@ def run_demo(db_path: str) -> None:
             valid_from  = "2006-08-24T00:00:00+00:00",
             version     = 2,
         )
-        node_id_final = mg.supersede(a_dwarf.guid, a_dwarf_final)
-        bullet("DwarfPlanet atomic updated (node_id):", node_id_final)
+        arc_id_final = mg.supersede(a_dwarf.guid, a_dwarf_final)
+        bullet("DwarfPlanet atomic updated (arc_id):", arc_id_final)
 
         # Now run the deliberative cycle
         reports = delta.run_full_cycle()

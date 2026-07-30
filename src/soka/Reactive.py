@@ -31,13 +31,13 @@ class IngestResult:
     Attributes
     ----------
     atomic      : The LanguageAtomic that was processed.
-    node_id     : Arc-node vertex id of the persisted atomic, or None if skipped.
+    arc_id     : Arc id of the persisted atomic, or None if skipped.
     is_new      : True if the atomic was newly inserted (False = duplicate).
     conflicts   : Any conflicts detected as a result of this ingestion.
     timestamp   : ISO-8601 wall-clock time of ingestion.
     """
     atomic     : LanguageAtomic
-    node_id    : Optional[int]
+    arc_id    : Optional[int]
     is_new     : bool
     conflicts  : list[Conflict]       = field(default_factory=list)
     timestamp  : str                  = field(default_factory=_now_iso)
@@ -47,7 +47,7 @@ class IngestResult:
         nc = len(self.conflicts)
         conflict_str = f", {nc} conflict(s)" if nc else ""
         return (
-            f"IngestResult({status}, node_id={self.node_id}"
+            f"IngestResult({status}, arc_id={self.arc_id}"
             f"{conflict_str}): {self.atomic}"
         )
 
@@ -112,13 +112,13 @@ class ReactiveProcess:
             if existing.object_ == atomic.object_:
                 return IngestResult(
                     atomic=atomic,
-                    node_id=None,
+                    arc_id=None,
                     is_new=False,
                     conflicts=[],
                 )
 
         # 3. Persist
-        node_id = self.metagraph.add_atomic(atomic)
+        arc_id = self.metagraph.add_atomic(atomic)
 
         # 4. Detect conflicts in the updated active set for this subject+type
         updated_active = self.metagraph.get_active_atomics(
@@ -129,7 +129,7 @@ class ReactiveProcess:
 
         return IngestResult(
             atomic=atomic,
-            node_id=node_id,
+            arc_id=arc_id,
             is_new=True,
             conflicts=conflicts,
         )

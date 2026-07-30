@@ -3,40 +3,28 @@
 # Metagraph — the persistent backbone of a SOKA knowledge store.
 #
 # The metagraph G_M = (V, E, φ) is a directed graph in which every edge is
-# simultaneously addressable as a vertex (the "meta-" property).
+# also addressable as a vertex, and φ(e) attaches a metadata *anchor* vertex to
+# an edge (paper §5.2, Fig. 8).
 #
-# Write operations use the GraphDatabase ORM (Vertex / Arc objects).
-# Complex multi-table read queries use a dedicated sqlite3 connection opened
-# at construction time (GraphDatabase creates a new connection per table
-# access and does not expose JOIN-capable query methods).
+# Encoding (Option C — see PLAN.A.md / CHANGELOG)
+# ───────────────────────────────────────────────
+#   vertices.type  →  VertexKind, a semantic concept kind (10..80).  There is no
+#                     reserved "arc-node" kind: whether a concept is acting as an
+#                     anchor is *inferred* (some arc's ``anchor`` points at it).
+#   arcs.type      →  (AtomicType + 1) * 10  →  10..70.
+#   arcs.anchor    →  the qualifier concept φ(e) (verb of a Relation, heuristic
+#                     of an Operation), or NULL.
 #
-# Schema mapping
-# ──────────────
-#   vertices.type = 0  →  CONCEPT vertex  (a named knowledge entity)
-#   vertices.type = 1  →  ARC_NODE vertex (the arc viewed as a node)
-#   arcs.type     = 0–6 → AtomicType enum value
-#   arcs.anchor        → vertex_id of the ARC_NODE vertex for that arc
-#
-# SOKA metadata lives on each ARC_NODE vertex via the *_props tables:
-#   vertex_props        soka.valid_from, soka.valid_until, soka.supersedes,
-#                       soka.context
-#   vertex_float_props  soka.confidence   (via 'soka.confidence:float')
-#   vertex_int_props    soka.version      (via 'soka.version:int')
-#
-# Version identity
-# ────────────────
-#   The LanguageAtomic.guid identifies a specific *version* of an assertion,
-#   not the arc itself.  When a triple (subject, type, object) is superseded
-#   by a new version with the same object, the underlying arc is reused but
-#   a new ARC_NODE vertex is created.  The arc-node vertex's own guid (stored
-#   in vertices.guid) is set to LanguageAtomic.guid so that provenance chains
-#   can correctly distinguish versions even when they share an arc.
-#
-# Note on gdb.join() and arc-type uniqueness
-# ──────────────────────────────────────────
-#   GraphDatabase.join() checks for an existing arc by (start, end) only.
-#   _create_arc() adds an arc_type filter to handle multiple AtomicTypes
-#   between the same concept pair without modifying GraphDatabase.
+# Versioning & provenance
+# ───────────────────────
+#   Each atomic is its own arc (``atomic.guid == arcs.guid``).  Temporal /
+#   epistemic metadata lives on the arc via the arc_* property tables:
+#       arc_props        soka.valid_from, soka.valid_until, soka.supersedes,
+#                        soka.context
+#       arc_float_props  soka.confidence
+#       arc_int_props    soka.version
+#   An atomic is *active* while its arc has no soka.valid_until.  A new version
+#   is a new arc whose soka.supersedes points at the retired arc's guid.
 
 from __future__ import annotations
 
@@ -45,18 +33,20 @@ from itertools import combinations
 from typing import Optional
 
 from utilities.GraphDatabase import GraphDatabase, Vertex, Arc
-from soka.LinguaPrimae import AtomicType, LanguageAtomic, _now_iso, _new_guid
-# ─────────────────────────────────────────────────────────────────────────────
-# Vertex-kind constants
-# ─────────────────────────────────────────────────────────────────────────────
+from soka.LinguaPrimae import (
+    AtomicType, LanguageAtomic, _now_iso, arc_type, atomic_of,
+)
 
-CONCEPT  = 0   # A named knowledge entity
-ARC_NODE = 1   # The arc viewed as an addressable node (metagraph property)
+# Default vertex kinds for SOKA-native writes (mirror soka.types.VertexKind
+# without importing it here): ENTITY=10, RELATION=80.
+ENTITY_KIND = 10
+QUALIFIER_KIND = 80
 
+# The valid canonical arc types (10..70).  Queries ignore any other arc types
+# (e.g. foreign / orphan rows sharing the database) so reconstruction is safe.
+_VALID_ARC_TYPES = tuple(arc_type(a) for a in AtomicType)
+_ARC_TYPE_IN = "(" + ",".join(str(t) for t in _VALID_ARC_TYPES) + ")"
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Metagraph
-# ─────────────────────────────────────────────────────────────────────────────
 
 class Metagraph:
     """Persistent SOKA metagraph backed by a SQLite database.
@@ -71,7 +61,7 @@ class Metagraph:
     -------
     >>> mg = Metagraph("soka/data/graph.s3db", "demo")
     >>> a  = LanguageAtomic("Pluto", AtomicType.CLASSIFICATION, "Planet")
-    >>> node_id = mg.add_atomic(a)
+    >>> arc_id = mg.add_atomic(a)
     """
 
     def __init__(self, db_path: str, graph_name: str = "soka") -> None:
@@ -107,124 +97,107 @@ class Metagraph:
 
     # ── Concept vertices ──────────────────────────────────────────────────────
 
-    def get_or_add_concept(self, name: str) -> Vertex:
-        """Return the Vertex for a named concept, creating it if absent."""
+    def get_or_add_concept(self, name: str, kind: int = ENTITY_KIND) -> Vertex:
+        """Return the Vertex for a named concept, creating it (with *kind*) if
+        absent.  An existing concept keeps its stored kind."""
         return self._gdb.get_vertex_by_name(
-            name, vert_type=CONCEPT, auto_add=True
+            name, vert_type=int(kind), auto_add=True
         )
 
     # ── Atomic persistence ────────────────────────────────────────────────────
 
-    def add_atomic(self, atomic: LanguageAtomic) -> int:
-        """Persist a LanguageAtomic and return the arc-node vertex id.
+    def add_atomic(self, atomic: LanguageAtomic,
+                   qualifier: Optional[str] = None) -> int:
+        """Persist a LanguageAtomic as a new arc and return the arc id.
 
         Pipeline
         --------
-        1. Ensure subject and object concept-vertices exist.
-        2. Create (or retrieve) an arc for the triple (type-aware).
-        3. Create an ARC_NODE vertex; its vertices.guid is set to
-           atomic.guid so version identity is preserved across arc reuse.
-        4. Wire arc.anchor ← arc-node vertex id.
-        5. Store SOKA metadata on the arc-node via the Vertex property API.
+        1. Ensure subject / object concept-vertices exist.
+        2. If a *qualifier* is given, ensure its concept exists and use it as the
+           arc anchor φ(e).
+        3. Insert a fresh arc for the triple (one arc per version) with the
+           canonical arc type and guid = atomic.guid.
+        4. Store SOKA metadata on the arc via the arc_* property tables.
         """
         s_vert = self.get_or_add_concept(atomic.subject)
         o_vert = self.get_or_add_concept(atomic.object_)
 
-        # Step 2: arc (type-aware to avoid colliding inside gdb.join)
-        arc = self._create_arc(
+        anchor_id = None
+        if qualifier:
+            anchor_id = self.get_or_add_concept(qualifier, kind=QUALIFIER_KIND).id
+
+        arc_id = self._insert_arc(
             s_id     = s_vert.id,
             o_id     = o_vert.id,
-            arc_type = int(atomic.atomic_type),
+            arc_type_value = arc_type(atomic.atomic_type),
             guid     = atomic.guid,
             name     = atomic.label,
             weight   = atomic.confidence,
+            anchor   = anchor_id,
         )
 
-        # Step 3: arc-node vertex
-        # vertices.guid is set to atomic.guid so that _row_to_atomic can
-        # reconstruct the correct version guid even when the arc is reused.
-        node_vert = self._gdb.add_vertex(
-            f"arc:{atomic.guid[:8]}",
-            vert_type = ARC_NODE,
-            guid      = atomic.guid,
-        )
-
-        # Step 4: wire arc.anchor → arc-node
-        arc.set_anchor(node_vert.id)
-
-        # Step 5: SOKA metadata via Vertex.__setitem__ (→ *_props tables)
-        node_vert['soka.valid_from']       = atomic.valid_from
+        # SOKA metadata on the arc (→ arc_* property tables)
+        arc = self._gdb.get_arc(arc_id)
+        arc['soka.valid_from']        = atomic.valid_from
         if atomic.valid_until:
-            node_vert['soka.valid_until']  = atomic.valid_until
+            arc['soka.valid_until']   = atomic.valid_until
         if atomic.supersedes:
-            node_vert['soka.supersedes']   = atomic.supersedes
+            arc['soka.supersedes']    = atomic.supersedes
         if atomic.context:
-            node_vert['soka.context']      = atomic.context
+            arc['soka.context']       = atomic.context
+        arc['soka.confidence:float']  = atomic.confidence
+        arc['soka.version:int']       = atomic.version
 
-        node_vert['soka.confidence:float'] = atomic.confidence
-        node_vert['soka.version:int']      = atomic.version
+        return arc_id
 
-        return node_vert.id
-
-    def _create_arc(
+    def _insert_arc(
         self,
         s_id: int, o_id: int,
-        arc_type: int, guid: str, name: str, weight: float,
-    ) -> Arc:
-        """Type-aware arc creation.
-
-        GraphDatabase.join() matches on (start, end) only.  This method
-        adds an arc_type filter so two different AtomicTypes between the
-        same concept pair each get their own arc.
-        """
-        c = self.conn.cursor()
-        c.execute(
-            "SELECT id FROM arcs "
-            "WHERE graph_id=? AND start=? AND end=? AND type=?",
-            (self._graph_id, s_id, o_id, arc_type),
-        )
-        row = c.fetchone()
-        if row:
-            return self._gdb.get_arc(row[0])
-
-        return self._gdb.join(
-            s_id, o_id,
-            arc_type = arc_type,
-            guid     = guid,
-            name     = name,
-            weight   = weight,
-        )
+        arc_type_value: int, guid: str, name: str, weight: float,
+        anchor: Optional[int],
+    ) -> int:
+        """Insert a new arc row (always — one arc per atomic/version) and return
+        its id.  Uses the public GraphDatabase table accessor so ``utilities``
+        is untouched; unlike ``GraphDatabase.join`` this never deduplicates."""
+        values = {
+            "graph_id": self._graph_id,
+            "guid":     guid,
+            "name":     name,
+            "type":     arc_type_value,
+            "start":    s_id,
+            "end":      o_id,
+            "weight":   weight,
+        }
+        if anchor is not None:
+            values["anchor"] = anchor
+        return self._gdb["arcs"].add(values)
 
     # ── Versioning ────────────────────────────────────────────────────────────
 
-    def supersede(self, old_guid: str, new_atomic: LanguageAtomic) -> int:
-        """Retire the atomic identified by *old_guid* and replace it.
-
-        *old_guid* is the arc-node vertex guid (= the LanguageAtomic.guid of
-        the version being retired), stored in vertices.guid.
-
-        Stamps *soka.valid_until* on the old arc-node, then persists
-        *new_atomic* with its *supersedes* field pointing at *old_guid*.
-
-        Returns the arc-node vertex id of the newly created atomic.
-        """
+    def retire(self, guid: str) -> bool:
+        """Stamp ``soka.valid_until`` on the arc identified by *guid* (= the
+        atomic's guid).  Returns False if no such arc exists."""
         c = self.conn.cursor()
-        # Look up the arc-node vertex by its guid (= old LanguageAtomic guid)
         c.execute(
-            "SELECT id FROM vertices WHERE guid=? AND type=?",
-            (old_guid, ARC_NODE),
+            "SELECT id FROM arcs WHERE guid=? AND graph_id=?",
+            (guid, self._graph_id),
         )
         row = c.fetchone()
         if row is None:
+            return False
+        self._aprop_set(row[0], "soka.valid_until", _now_iso())
+        return True
+
+    def supersede(self, old_guid: str, new_atomic: LanguageAtomic) -> int:
+        """Retire the atomic identified by *old_guid* and persist *new_atomic*
+        in its place (with ``supersedes`` pointing at *old_guid*).
+
+        Returns the arc id of the newly created atomic.
+        """
+        if not self.retire(old_guid):
             raise KeyError(
-                f"No arc-node with guid {old_guid!r} in graph {self.graph_name!r}"
+                f"No atomic with guid {old_guid!r} in graph {self.graph_name!r}"
             )
-        old_node_id = row[0]
-
-        # Retire via Vertex property API
-        old_node = self._gdb.get_vertex(old_node_id)
-        old_node['soka.valid_until'] = _now_iso()
-
         new_atomic.supersedes = old_guid
         return self.add_atomic(new_atomic)
 
@@ -237,22 +210,19 @@ class Metagraph:
     ) -> list[LanguageAtomic]:
         """Return active atomics, optionally filtered by subject and/or type.
 
-        An atomic is *active* when its arc-node vertex has no
-        *soka.valid_until* entry in vertex_props.
+        An atomic is *active* when its arc has no ``soka.valid_until`` entry.
         """
         c = self.conn.cursor()
         sql = """
-            SELECT a.id, a.type, a.start, a.end, a.anchor, a.weight,
-                   vn.guid AS node_guid
+            SELECT a.id, a.type, a.start, a.end, a.anchor, a.weight, a.guid
             FROM   arcs a
             JOIN   vertices v_s ON v_s.id = a.start
-            JOIN   vertices vn  ON vn.id  = a.anchor
             WHERE  a.graph_id = ?
-              AND  a.anchor IS NOT NULL
+              AND  a.type IN """ + _ARC_TYPE_IN + """
               AND  NOT EXISTS (
-                       SELECT 1 FROM vertex_props vp
-                       WHERE  vp.vertex_id = a.anchor
-                         AND  vp.name = 'soka.valid_until'
+                       SELECT 1 FROM arc_props ap
+                       WHERE  ap.arc_id = a.id
+                         AND  ap.name = 'soka.valid_until'
                    )
         """
         params: list = [self._graph_id]
@@ -262,7 +232,7 @@ class Metagraph:
             params.append(subject)
         if atomic_type is not None:
             sql += " AND a.type = ?"
-            params.append(int(atomic_type))
+            params.append(arc_type(atomic_type))
 
         c.execute(sql, params)
         col_names = [d[0] for d in c.description]
@@ -274,18 +244,17 @@ class Metagraph:
         c = self.conn.cursor()
         c.execute(
             """
-            SELECT a.id, a.type, a.start, a.end, a.anchor, a.weight,
-                   vn.guid AS node_guid
+            SELECT a.id, a.type, a.start, a.end, a.anchor, a.weight, a.guid
             FROM   arcs a
             JOIN   vertices v_s ON v_s.id = a.start
-            JOIN   vertices vn  ON vn.id  = a.anchor
-            WHERE  a.graph_id = ? AND v_s.name = ? AND a.anchor IS NOT NULL
+            WHERE  a.graph_id = ? AND v_s.name = ?
+              AND  a.type IN """ + _ARC_TYPE_IN + """
             """,
             (self._graph_id, subject),
         )
         col_names = [d[0] for d in c.description]
-        rows = [dict(zip(col_names, r)) for r in c.fetchall()]
-        atomics = [self._row_to_atomic(r) for r in rows]
+        atomics = [self._row_to_atomic(dict(zip(col_names, r)))
+                   for r in c.fetchall()]
         atomics.sort(key=lambda a: a.valid_from, reverse=True)
         return atomics
 
@@ -302,45 +271,41 @@ class Metagraph:
 
     # ── Internal helpers ──────────────────────────────────────────────────────
 
-    def _vprop_set(self, vertex_id: int, name: str, value: str) -> None:
-        """Write a string property via the Vertex ORM object."""
-        self._gdb.get_vertex(vertex_id)[name] = value
+    def _aprop_set(self, arc_id: int, name: str, value: str) -> None:
+        """Write a string property on an arc (→ arc_props)."""
+        self._gdb.get_arc(arc_id)[name] = value
 
-    def _vprop_get(self, vertex_id: int, name: str) -> Optional[str]:
+    def _aprop_get(self, arc_id: int, name: str) -> Optional[str]:
         c = self.conn.cursor()
         c.execute(
-            "SELECT value FROM vertex_props WHERE vertex_id=? AND name=?",
-            (vertex_id, name),
+            "SELECT value FROM arc_props WHERE arc_id=? AND name=?",
+            (arc_id, name),
         )
         row = c.fetchone()
         return row[0] if row else None
 
-    def _vflt_get(self, vertex_id: int, name: str) -> Optional[float]:
+    def _aflt_get(self, arc_id: int, name: str) -> Optional[float]:
         c = self.conn.cursor()
         c.execute(
-            "SELECT value FROM vertex_float_props WHERE vertex_id=? AND name=?",
-            (vertex_id, name),
+            "SELECT value FROM arc_float_props WHERE arc_id=? AND name=?",
+            (arc_id, name),
         )
         row = c.fetchone()
         return row[0] if row else None
 
-    def _vint_get(self, vertex_id: int, name: str) -> Optional[int]:
+    def _aint_get(self, arc_id: int, name: str) -> Optional[int]:
         c = self.conn.cursor()
         c.execute(
-            "SELECT value FROM vertex_int_props WHERE vertex_id=? AND name=?",
-            (vertex_id, name),
+            "SELECT value FROM arc_int_props WHERE arc_id=? AND name=?",
+            (arc_id, name),
         )
         row = c.fetchone()
         return row[0] if row else None
 
     def _row_to_atomic(self, d: dict) -> LanguageAtomic:
-        """Reconstruct a LanguageAtomic from a query result row.
-
-        Uses node_guid (the arc-node vertex's own guid = LanguageAtomic.guid)
-        rather than the arc guid, preserving correct version identity when an
-        arc is reused across multiple versions of the same triple.
-        """
-        node_id = d["anchor"]
+        """Reconstruct a LanguageAtomic from an arc query row.  The version guid
+        is the arc's own guid; temporal metadata is read from the arc_* tables."""
+        arc_id = d["id"]
         c = self.conn.cursor()
         c.execute("SELECT name FROM vertices WHERE id=?", (d["start"],))
         subj = c.fetchone()[0]
@@ -349,15 +314,16 @@ class Metagraph:
 
         return LanguageAtomic(
             subject     = subj,
-            atomic_type = AtomicType(d["type"]),
+            atomic_type = atomic_of(d["type"]),
             object_     = obj,
-            guid        = d["node_guid"],   # arc-node vertex guid = version id
-            confidence  = self._vflt_get(node_id, "soka.confidence") or 1.0,
-            valid_from  = self._vprop_get(node_id, "soka.valid_from")  or "",
-            valid_until = self._vprop_get(node_id, "soka.valid_until"),
-            version     = self._vint_get(node_id, "soka.version")     or 1,
-            supersedes  = self._vprop_get(node_id, "soka.supersedes"),
-            context     = self._vprop_get(node_id, "soka.context"),
+            guid        = d["guid"],
+            confidence  = self._aflt_get(arc_id, "soka.confidence")
+                          or d["weight"] or 1.0,
+            valid_from  = self._aprop_get(arc_id, "soka.valid_from")  or "",
+            valid_until = self._aprop_get(arc_id, "soka.valid_until"),
+            version     = self._aint_get(arc_id, "soka.version")     or 1,
+            supersedes  = self._aprop_get(arc_id, "soka.supersedes"),
+            context     = self._aprop_get(arc_id, "soka.context"),
         )
 
     # ── Representation ────────────────────────────────────────────────────────
@@ -367,10 +333,8 @@ class Metagraph:
         c.execute("SELECT count(id) FROM arcs WHERE graph_id=?",
                   (self._graph_id,))
         n_arcs = c.fetchone()[0]
-        c.execute(
-            "SELECT count(id) FROM vertices WHERE graph_id=? AND type=?",
-            (self._graph_id, CONCEPT),
-        )
+        c.execute("SELECT count(id) FROM vertices WHERE graph_id=?",
+                  (self._graph_id,))
         n_concepts = c.fetchone()[0]
         return (
             f"Metagraph(graph={self.graph_name!r}, "

@@ -71,6 +71,23 @@ def _new_guid() -> str:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Canonical on-disk arc-type encoding
+# ─────────────────────────────────────────────────────────────────────────────
+# The metagraph stores an arc's primitive as ``(AtomicType + 1) * 10`` → 10..70,
+# matching the extractor's encoding (see PLAN.A.md §6.1 / CHANGELOG).  The Python
+# AtomicType (0..6) remains the in-memory API; only the persisted integer differs.
+
+def arc_type(atomic: "AtomicType") -> int:
+    """Canonical on-disk arc ``type`` for a lingua-primae primitive (10..70)."""
+    return (int(atomic) + 1) * 10
+
+
+def atomic_of(arc_type_value: int) -> "AtomicType":
+    """Inverse of :func:`arc_type`: the AtomicType for an on-disk arc type."""
+    return AtomicType(arc_type_value // 10 - 1)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # LanguageAtomic — the fundamental unit of knowledge in SOKA
 # ─────────────────────────────────────────────────────────────────────────────
 

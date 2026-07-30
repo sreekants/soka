@@ -208,18 +208,7 @@ class DeliberativeProcess:
 
     def _retire(self, atomic: LanguageAtomic) -> None:
         """Mark an atomic as superseded (valid_until = now) in the metagraph."""
-        node_id = self._node_id_for_guid(atomic.guid)
-        if node_id is not None:
-            self.metagraph._vprop_set(node_id, "soka.valid_until", _now_iso())
-
-    def _node_id_for_guid(self, arc_guid: str) -> Optional[int]:
-        c = self.metagraph.conn.cursor()
-        c.execute(
-            "SELECT anchor FROM arcs WHERE guid=? AND graph_id=?",
-            (arc_guid, self.metagraph._graph_id),
-        )
-        row = c.fetchone()
-        return row[0] if row else None
+        self.metagraph.retire(atomic.guid)
 
     def _generate_abstraction(
         self, α: LanguageAtomic, β: LanguageAtomic
