@@ -1,0 +1,9 @@
+type,code,description
+10,ENTITY,"an individual thing (proper or concrete): Dracula, ship, castle"
+20,PROPERTY,"an attribute / quality value: pale, dreadful, cold"
+30,CLASS,"a kind / category / type: man, count, vampire"
+40,COLLECTION,"an aggregate / group / set: gipsies, wolves, men"
+50,STATE,"a state / condition (transition endpoint): alive, undead"
+60,EVENT,"an event / process (causation endpoint): death, storm, fear"
+70,HEURISTIC,an operator / production agent (the Operation anchor)
+80,RELATION,a reified relation / qualifier concept (the Relation anchor)

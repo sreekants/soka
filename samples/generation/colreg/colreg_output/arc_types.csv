@@ -1,0 +1,8 @@
+type,code,primitive,direction,anchor
+10,HAS,Attribution,ENTITY(10) -> PROPERTY(20),-
+20,IS_A,Classification,ENTITY(10) -> CLASS(30),-
+30,RELATES,Relation,ENTITY(10) -> ENTITY(10),RELATION(80) = the verb/qualifier
+40,CONTAINS,Collection,COLLECTION(40) -> ENTITY(10),-
+50,IS,Denotation,ENTITY(10) -> ENTITY(10) (symmetric),-
+60,PRODUCES,Operation,ENTITY(10) -> ENTITY(10) (source->product),HEURISTIC(70) = the operator
+70,CAUSES,Transition,STATE(50)/EVENT(60) -> STATE(50)/EVENT(60),-

@@ -1,0 +1,127 @@
+{
+  "work": "COLREG 1972 (UN Treaty Series #15824)",
+  "sentences": 806,
+  "sentences_with_primitives": 363,
+  "vertices": 687,
+  "arcs": 603,
+  "arcs_by_primitive": {
+    "10_HAS": 203,
+    "20_IS_A": 36,
+    "30_RELATES": 293,
+    "40_CONTAINS": 6,
+    "50_IS": 10,
+    "60_PRODUCES": 25,
+    "70_CAUSES": 30
+  },
+  "vertices_by_type": {
+    "10_ENTITY": 469,
+    "20_PROPERTY": 79,
+    "30_CLASS": 28,
+    "40_COLLECTION": 5,
+    "60_EVENT": 18,
+    "70_HEURISTIC": 1,
+    "80_RELATION": 87
+  },
+  "top_concepts_by_mentions": [
+    [
+      "vessel",
+      430,
+      40
+    ],
+    [
+      "light",
+      330,
+      40
+    ],
+    [
+      "metre",
+      140,
+      60
+    ],
+    [
+      "rule",
+      131,
+      10
+    ],
+    [
+      "paragraph",
+      126,
+      30
+    ],
+    [
+      "prescrib",
+      111,
+      80
+    ],
+    [
+      "Regulations",
+      109,
+      10
+    ],
+    [
+      "signal",
+      102,
+      10
+    ],
+    [
+      "international",
+      88,
+      20
+    ],
+    [
+      "convention",
+      87,
+      60
+    ],
+    [
+      "amendment",
+      85,
+      20
+    ],
+    [
+      "II",
+      81,
+      10
+    ],
+    [
+      "sea",
+      80,
+      10
+    ],
+    [
+      "length",
+      80,
+      10
+    ],
+    [
+      "follow",
+      73,
+      60
+    ],
+    [
+      "other",
+      72,
+      10
+    ],
+    [
+      "annex",
+      68,
+      80
+    ],
+    [
+      "resolution",
+      67,
+      10
+    ],
+    [
+      "shape",
+      67,
+      10
+    ],
+    [
+      "sound",
+      62,
+      80
+    ]
+  ]
+}
