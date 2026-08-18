@@ -1,0 +1,19 @@
+CIRCLE LINE SIGHTSEEING YACHTS, INC. v. CITY OF NEW YORK
+283 F.2d 811 (2d Cir. 1960)
+Source: https://www.courtlistener.com/opinion/252271/circle-line-sightseeing-yachts-inc-libelant-appellee-v-city-of-new/
+
+CLARK, Circuit Judge.
+
+Libelant Circle Line Sightseeing Yachts, Inc., owner of the sightseeing vessel Sightseer VIII, sued the City of New York in admiralty for damages resulting from a collision on September 6, 1956, between the vessel and the City's Madison Avenue Bridge, a drawbridge across the Harlem River at 138th Street. Circle Line also brought a limitation proceeding in which passengers and the City filed claims; a separate libel for personal injuries and, after his death, wrongful death was brought by the estate of Captain Smith, the vessel's master. Judge Dimock, after consolidated trial, held the City solely liable and granted Circle Line's petition for exoneration.
+
+Facts: The Madison Avenue Bridge's center span rotated to open two traffic lanes on the river. On the afternoon of the collision, the Sightseer VIII, proceeding north on the Harlem River at 4.7 knots, observed a tug and tow waiting for the bridge to open and signaling for an opening. Despite this, the Sightseer VIII, less than two minutes from the bridge, decided to pass under it while still closed — a maneuver it could ordinarily perform safely, except that the bridge had low-hanging projections that could strike a boat if the span opened while it was passing underneath. The bridge operator, having casually noticed the Sightseer VIII, opened the bridge anyway, assuming the captain "could be trusted to take care of himself." By the time the captain saw the bridge opening and reversed engines, it was too late, and the vessel collided with the half-open bridge.
+
+Held: (1) The City was negligent in failing to devise an effective warning system for the bridge's opening, relying instead on the bridge operator's informal practice of delaying openings for approaching low vessels — a practice the operator failed to follow here. Compliance with Army regulations (which did not require an auxiliary signal) did not excuse the City's failure to exercise due care, citing Oregon-Washington Bridge Co. v. The Lew Russell, Sr., 196 F.2d 707 (9th Cir.).
+
+(2) The City argued the Sightseer VIII's captain was contributorily negligent in proceeding at 4.7 knots despite signs the bridge was opening, and that the vessel violated the Narrow Channel Rule (33 U.S.C. Sec. 210) by not keeping to starboard. The court found that an established local custom (arising from tidal conditions and a temporarily closed adjacent bridge draw) justified departure from the Narrow Channel Rule under the circumstances, and that the captain reasonably relied on the established practice of bridge operators waiting for approaching vessels.
+
+(3) However, the court found the Sightseer VIII independently negligent for failure to maintain a proper lookout, citing Chamberlain v. Ward, 21 How. 548 (1858): the captain, who was the only person acting as lookout, was simultaneously occupied navigating the vessel, and the mate in the pilot-house admitted he was not looking. Under the rule of The Pennsylvania, 86 U.S. 125, this statutory-type fault shifted the burden to Circle Line to show the failure could not have caused or contributed to the collision — a burden not met.
+
+Held: the collision was caused by mutual fault; the decree is modified to provide for division of damages between the City and Circle Line (including liabilities to third-party passenger claimants, per The Albert Dumois, 177 U.S. 240 (1900)), and the case is remanded for reconsideration of Circle Line's entitlement to limitation of liability in light of the finding of the Sightseer VIII's own negligence.
+
+Interlocutory decree modified to provide for division of damages; action remanded for further proceedings.

@@ -1,0 +1,21 @@
+BOSNOR, S.A. DE C.V. v. TUG L.A. BARRIOS
+796 F.2d 776 (5th Cir. 1986)
+Source: https://www.courtlistener.com/opinion/8952096/bosnor-sa-de-cv-v-tug-la-barrios/
+
+W. EUGENE DAVIS, Circuit Judge.
+
+This case stems from the loss of a cargo of steel pipe, plate and beams in the Gulf of Mexico. Following a liability trial, judgment was entered in favor of the cargo owners (Bosnor S.A. de C.V. and FIMSA) against the stevedore (Walton & Sons Stevedoring & Contracting Co.) that loaded the cargo aboard the barge CHERAMIE BROS. 101, the tug L.A. BARRIOS that towed the barge, and the tug's time-charterer/owner-pro-hac-vice, Slatco, Inc.
+
+Facts: Approximately 1800 tons of steel pipe, plate and beams were to be shipped from Houston to Tampico, Mexico, aboard the barge CHERAMIE BROS. 101, towed by the tug L.A. BARRIOS. Walton loaded and secured the cargo using welded stanchions and steel banding; after loading, the barge had a starboard list of 10-18 inches and was nearly at her load line, with the cargo's center of gravity more than five feet above deck — conditions that the marine surveyor, World Marine, noted as undesirable but nonetheless certified as properly loaded and secured. Before departing, the tug's captain pumped seawater ballast into the barge. While exiting Greens Bayou toward the Gulf, the tug allowed the CHERAMIE BROS. 101 to collide with another barge, breaking several of the cargo's securing bands, which were never replaced. During the voyage, heavy weather slowed progress; on the eighth day, with calm seas, the starboard stanchions failed and most of the cargo went overboard forty-five miles from Tampico in 140 feet of water. No salvage attempt was made.
+
+The district court found concurrent fault: Slatco (25% in personam) for negligently over-ballasting the barge, towing with too short a towline, and towing in a manner that loosened the cargo; the L.A. BARRIOS (15% in rem) for the collision with another barge during departure, which broke the securing bands; and Walton (60%) for inadequate stanchion design/bracing and improper loading/securing, resulting in the list and trim.
+
+Held on appeal: (1) The district court's apportionment of fault among Slatco, Walton, and the tug was not clearly erroneous, but some fault should also have been attributed to World Marine for certifying the improperly listing/trimmed cargo load as properly secured, since a limitation-of-liability clause in its survey report was not shown to have been agreed to by the relevant parties and so did not shield it.
+
+(2) Reyna, as bareboat charterer of the barge, had a sufficient proprietary interest in the vessel to recover its own economic losses (lost profits/expenses) notwithstanding Robins Dry Dock & Repair Co. v. Flint, 275 U.S. 303 (1927), because a bareboat charterer "stands in the shoes" of the owner during the charter.
+
+(3) Bosnor's failure to attempt salvage of the cargo (lost in 140 feet of water, 45 miles offshore, at an estimated salvage cost of $300,000-$500,000 against a cargo value of $1,400,000) was not an unreasonable failure to mitigate damages.
+
+(4) The Ryan doctrine (Ryan Stevedoring Co. v. Pan Atlantic Steamship Corp., 350 U.S. 124 (1956)) — under which a stevedore's breach of its warranty of workmanlike performance can support full indemnity — does not apply to this maritime property-damage dispute; instead, the comparative-fault principles of United States v. Reliable Transfer Co., 421 U.S. 397 (1975), govern, consistent with the Fifth Circuit's trend in Gator Marine Service Towing, Inc. v. J. Ray McDermott & Co., 651 F.2d 1096 (5th Cir. 1981), and Agrico Chemical Co. v. M/V Ben W. Martin, 664 F.2d 85 (5th Cir. 1981).
+
+Judgment AFFIRMED in part, REVERSED in part, and REMANDED, with instructions to enter judgment jointly against Slatco and the L.A. BARRIOS in rem for the same percentage of fault, to include Insurance Company of North America as a joint judgment debtor (subject to its bond), to apportion some fault to World Marine, and to determine Reyna's recoverable damages.

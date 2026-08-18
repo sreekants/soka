@@ -1,0 +1,19 @@
+THE PROPELLER COMMERCE
+66 U.S. 574, 17 L. Ed. 107, 1 Black 574 (1861)
+Source: https://www.courtlistener.com/opinion/87500/the-propeller-commerce/
+
+Mr. Justice CLIFFORD.
+
+This was a libel in admiralty in a cause of collision, civil and maritime, and the case comes before the court on appeal from the decree of the Circuit Court of the United States for the southern district of New York.
+
+The libel was in rem against the steam propeller "Commerce," instituted by the appellees as owners of the lake boat Isabella. The libellants alleged that the Isabella left New York on August 19, 1852, for Albany, fully laden with merchandise, in tow of the steam-tug Indiana along with other boats and barges. While ascending the Hudson River, in the evening of the following day, about ten or eleven miles below Albany, the tow met the propeller Commerce coming downriver bound from Albany to Philadelphia. The steam-tug and tow were on the eastern side of the channel, in the usual and proper place; the propeller, after passing the steam-tug in safety, suddenly and improperly sheered to the eastward and, through the negligence of those in charge of her, ran against the larboard bow of the Isabella, staving her bow, breaking the lines attaching her to the barge, and sinking her within minutes with her cargo of groceries, other merchandise, and a steam-engine, valued with the vessel at seventeen thousand dollars.
+
+The claimants denied that the steam-tug and tow were properly manned and arranged or on the proper (eastern) side of the channel, contending instead that the libellants' boat was on the western side and thus out of place, and denied that the propeller sheered at all.
+
+The District Court dismissed the libel; on appeal, the Circuit Court reversed and entered a decree for the libellants. The claimants then appealed to the Supreme Court, raising three jurisdictional objections: (1) that the vessels were not engaged in interstate or foreign commerce and so the case was not cognizable in admiralty; (2) that the collision occurred within the body of a county and was therefore exclusively a common-law matter; and (3) that even if within admiralty jurisdiction, the suit should have been brought in the northern, not southern, district of New York.
+
+The Court, per Justice Clifford, rejected all three objections. On the first, the Court held that admiralty jurisdiction in tort cases does not depend on whether the parties were engaged in commerce, citing The Genesee Chief, 12 How. 452, and that locality — whether the wrongful act occurred on navigable waters within admiralty jurisdiction — is the test for admiralty cognizance of a tort such as collision. On the second, the Court held, following Waring v. Clark (5 How. 452) and The Genesee Chief, that the infra corpus comitatus exception (that jurisdiction is defeated where the tort occurs "within the body of a county") no longer applies, citing also The Magnolia (20 How. 298) and The Philadelphia, Wilmington & Baltimore Co. v. The Philadelphia & Havre de Grace Co. (23 How. 215). On the third, the Court explained that a suit in rem may be prosecuted in any district where the offending vessel is found, since process in rem is founded on a right in the thing itself and the suit could not otherwise be maintained; it cited Nelson v. Leland (22 How. 48) and Monro v. Almeida (10 Wheat. 473).
+
+Turning to the merits, the Court found the weight of the evidence showed the tow was on the eastern side of the channel as required, and that the propeller had sheered eastward after passing the steam-tug, striking the Isabella. The Court also rejected objections to the damages award, holding that a carrier responsible for the safe custody and transportation of goods may recover for damage both to the vessel and to the cargo.
+
+The decree of the Circuit Court is therefore affirmed, with costs.

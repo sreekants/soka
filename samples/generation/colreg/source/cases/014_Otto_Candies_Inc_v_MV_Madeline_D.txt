@@ -1,0 +1,11 @@
+OTTO CANDIES, INC. v. M/V MADELINE D
+721 F.2d 1034 (5th Cir. 1983)
+Source: https://law.justia.com/cases/federal/appellate-courts/F2/721/1034/162743/
+
+[Fifth Circuit opinion applying the Pennsylvania Rule to a collision between the fishing/work vessel FERDIE CANDIES and the M/V MADELINE D.]
+
+The rule shifts the burden of proof as to causation to the statutory offender, but it does not ipso facto impose liability.
+
+Here, the district court was unable to determine the cause of the FERDIE CANDIES' collision and, for whatever reason, made no credibility determination as between the opposing contentions as to whether steering negligence by an unlicensed deckhand on the part of either one vessel or the other factually caused the accident. In that posture of the case, the invoked Pennsylvania rule required the district court to find that the statutory fault of both vessels contributed to the accident, unless it found that the fault of either (or of both, for that matter) could not have been a cause of the collision. The district court was in error of law in holding that one party or the other, because of mutual fault, was estopped from invoking the Pennsylvania rule, which is a rule of presumed causation not of clean hands-dirty hands moral blameworthiness.
+
+[The Fifth Circuit thus clarified that a party's own statutory fault does not preclude it from invoking the Pennsylvania Rule against the other vessel; the presumption of causation applies independently to each vessel's own statutory violation, and mutual fault does not operate as an estoppel against either party's use of the rule. The case was reviewed on appeal from the Eastern District of Louisiana.]

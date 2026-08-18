@@ -1,0 +1,17 @@
+THE PENNSYLVANIA
+86 U.S. 125, 19 Wall. 125, 22 L. Ed. 148 (1874)
+Source: https://www.courtlistener.com/opinion/88869/the-pennsylvania/
+
+Mr. Justice STRONG delivered the opinion of the court.
+
+This admiralty collision case arose from a collision in dense fog between the steamer Pennsylvania and a bark. The Court first examined the steamer's navigation: although her helm had been ported (rather than starboarded) upon the lookout's cry of "Bell on the starboard bow," which may have increased the danger, the Court found a clearer fault in her excessive speed — at least seven knots — through fog so dense that objects could not be seen beyond the length of the steamer, in waters frequented by outward and inward bound vessels near Sandy Hook. Citing The Europa (Privy Council) for the principle that a steamer must never navigate faster than she can stop within the distance she can see, and crediting the observation of a former shipmaster-passenger that the vessel typically averaged only about four knots without steerage difficulty, the Court concluded the steamer was going at an undue rate of speed and was thus at fault for coming into a position from which she could not avoid the bark.
+
+The Court then considered whether the bark was also at fault, finding this "beyond controversy": under way and moving slowly (about a mile an hour) on her starboard tack, she was required by British and American shipping regulations to sound a foghorn, but instead rang a bell — the signal reserved for vessels not under way — thereby giving a false signal to approaching vessels. The Court rejected the argument that a bell could serve as an equivalent to the required foghorn, quoting The Emperor: "It is not advisable to allow these important regulations to be satisfied by equivalents."
+
+Having found the bark in violation of a statutory navigation rule, the Court articulated what became known as the Pennsylvania Rule: "when, as in this case, a ship at the time of a collision is in actual violation of a statutory rule intended to prevent collisions, it is no more than a reasonable presumption that the fault, if not the sole cause, was at least a contributory cause of the disaster. In such a case the burden rests upon the ship of showing not merely that her fault might not have been one of the causes, or that it probably was not, but that it could not have been." The Court found the bark could not meet this burden, since it could never be known how far a foghorn (as opposed to the bell actually used) would have been heard, or what precautions the steamer would have taken had the proper signal been given.
+
+The Court declined to follow a contrary decision of the English Privy Council (in a related suit by the bark's cargo owners against the steamer alone), noting that the case before it was more fully presented and the evidence more complete.
+
+Holding: both vessels were in fault, and under the then-prevailing admiralty rule, the damages should be divided equally between them.
+
+Decree reversed, and the cause remanded with instructions to enter a decree in accordance with this opinion.

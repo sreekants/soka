@@ -1,0 +1,19 @@
+THE FAIRBANKS (Santiago v. Fairbanks)
+76 U.S. 420, 9 Wall. 420 (1869)
+Source: https://www.govinfo.gov/content/pkg/USREPORTS-76/pdf/USREPORTS-76-420.pdf
+
+Direct and positive oral testimony on a libel for collision between a steamer and a brig, going to show that the brig kept properly on her course, at least until the collision became inevitable, will not be controlled by the fact that the shape of the wound on the steamer tended to show that the brig could not have been at the instant of collision on such course, but must have changed it; it being possible enough that the shape of the wound was produced by a change in the brig's course, made, in the last moment, to avoid a collision rendered, in truth, unavoidable by the steamer's erroneous manoeuvres, near the same time.
+
+Appeal from the Circuit Court for the Southern District of New York, in which court the owners of the brig Santiago filed a libel against the steamer Fairbanks, to recover damages sustained by the brig in a collision with the steamer.
+
+The collision occurred in a fair, mild night of June. The weight of testimony from witnesses went to show that the brig had properly kept on her course, which was about north by east, and that the steamer, which was running about south by west, had not properly avoided her. Opposed to which was a fact, testified to by some witnesses, and which seemed to inspection to be true, viz., that the steamer had been struck in the collision by a square blow, indicative of the fact that the approach of the brig was at right angles.
+
+The District Court decreed in favor of the brig. The Circuit Court on appeal reversed the decree.
+
+Mr. J.C. Carter, for the appellant; Mr. B.D. Benedict, contra.
+
+Mr. Justice CLIFFORD gave the details of the case, and delivered the opinion of the court.
+
+Rules and regulations for preventing collisions on navigable waters, between ships and vessels engaged in our mercantile marine as well as between ships and vessels in [naval service], are also required to slacken speed and exercise caution when risk of collision is apprehended.
+
+[The Supreme Court, weighing the direct testimony of witnesses against physical/circumstantial evidence drawn from the shape of the wound on the steamer's hull, held that such physical evidence does not necessarily control over credible eyewitness testimony, since the physical evidence was equally consistent with a last-moment change of course by the brig taken to avoid a collision that had already been rendered unavoidable by the steamer's own erroneous maneuvers.]

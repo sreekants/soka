@@ -1,0 +1,18 @@
+DELOACH MARINE SERVICES, L.L.C. v. MARQUETTE TRANSPORTATION COMPANY, L.L.C.
+No. 19-30311, United States Court of Appeals for the Fifth Circuit (Sept. 11, 2020)
+Source: https://www.ca5.uscourts.gov/Opinions/pub/19/19-30311-CV0.pdf
+
+Before Smith, Willett, and Duncan, Circuit Judges.
+Stuart Kyle Duncan, Circuit Judge:
+
+Two barge towboats collided on the Mississippi River. After a bench trial, the district court found the captains of both vessels negligent to varying degrees. Both parties appeal. Finding no clear error, we affirm the district court's apportionment of fault. We remand to consider prejudgment interest.
+
+On January 26, 2016, the M/V JUSTIN PAUL ECKSTEIN ("JUSTIN") and M/V VANPORT ("VANPORT") collided near mile [marker on the Mississippi River]. The collision caused about $1.2 million in damage to the VANPORT's cargo. Insurers of the VANPORT reimbursed the cargo owner for the full amount, and Deloach, the VANPORT's owner, took an assignment of any claim against the JUSTIN's owner, Marquette.
+
+Litigation ensued. Deloach first sued Marquette, alleging Jackson's (the JUSTIN's captain) negligence caused the collision. Marquette counterclaimed, alleging Vidrine (the VANPORT's captain) was contributorily negligent. The district court held a two-day bench trial, hearing testimony from both captains as well as two expert witnesses. The court found both captains at fault, apportioning 70% to Jackson and 30% to Vidrine. Its findings were based on ordinary negligence, the Pennsylvania Rule, and negligence by violating an industry custom.
+
+As to ordinary negligence, the court determined that both captains failed to adhere to a standard of reasonable care under the circumstances, but that the defendant JUSTIN's negligence was substantially greater.
+
+Held: applying the deferential clear-error standard of review to the district court's factual findings, including its apportionment of fault under the comparative-fault regime of United States v. Reliable Transfer Co., 421 U.S. 397 (1975), the Fifth Circuit found no clear error in the 70/30 apportionment of fault between the two towboat captains. The court remanded, however, for the district court to consider the question of prejudgment interest.
+
+AFFIRMED in part; REMANDED in part.

@@ -1,0 +1,17 @@
+DOVER BARGE CO. v. TUG "CROW"
+642 F. Supp. 2d 268 (S.D.N.Y. 2009)
+Source: https://www.courtlistener.com/opinion/2416725/dover-barge-co-v-tug-crow/
+
+CHIN, District Judge.
+
+On December 30, 2005, the barge HNSE 105, owned by plaintiffs Dover Barge Company, Simms Hugo Neu, and Hugo Neu Schnitzer East, flooded and sank in the Hudson River while being towed by the tugboat Crow, owned by defendant Port Albany Ventures, LLC (PAV). Plaintiffs sued for maritime negligence, alleging the Tug's crew's negligence caused the Barge to sink, and sought to invoke the Pennsylvania Rule to shift the burden of proof to PAV based on an alleged violation of a maritime look-out rule. PAV moved for summary judgment, or alternatively for partial summary judgment limiting its liability under the Limitation of Liability Act, 46 U.S.C. Sec. 30501-30512.
+
+Facts: The Barge, a former New York City Sanitation garbage scow, was loaded with scrap metal in Albany and departed under tow at 5:30 p.m. on December 29, 2005 with Captain Curley, First Mate Johnson, and engineer Pedrosa aboard the Tug. At approximately 2:30 a.m. on December 30, Johnson noticed the Barge riding low at the bow; the rake compartment was found flooded. Despite attempts to pump water and move the barge to shallow water, flooding spread to adjacent compartments and the Barge sank completely by 4:45 a.m. Salvage in the spring of 2006 revealed damage to the deck and rake hatches and a detached vent pipe.
+
+Held: Summary judgment denied because genuine issues of material fact existed as to (1) whether the tow lines used were of adequate length (67-69 feet as surveyed post-salvage versus PAV's claim of 150-175 feet, with PAV contending the recovered lines had been cut) — since short tow lines can cause excessive wake/propeller wash to splash onto a barge's deck and enter the hull; (2) whether the Tug's crew maintained a proper look-out under Inland Rule 5 (33 U.S.C. Sec. 2005), given that the lookout used only navigational lights rather than available floodlights; and (3) whether pre-existing leaky bulkheads, rather than the tow-line length or lookout failure, were the proximate cause of the sinking.
+
+On the Pennsylvania Rule (named for The Pennsylvania, 86 U.S. 125 (1874)) — under which a vessel in violation of a safety statute bears the burden of showing the violation could not have caused the casualty — the court held that whether Inland Rule 5 was violated, and thus whether the burden-shift applies, is itself a jury question turning on whether the failure to use floodlights was reasonable "in the prevailing circumstances."
+
+On the Limitation of Liability Act, the court held that PAV's motion to cap liability at the Tug's estimated $150,000 value could not be granted on summary judgment, since unseaworthiness (which would defeat limitation) could be found if the jury determined the tow lines were too short, or if the two-inch gasoline pump used by the crew (capable of only 50-100 gallons per minute against a rake compartment holding roughly 22,000 gallons) was inadequate equipment. However, the court rejected as a matter of law the argument that the single instance of an allegedly inadequate look-out rendered the vessel unseaworthy, since operational negligence must be "pervasive or repeated frequently" to establish unseaworthiness.
+
+PAV's motions for summary judgment and partial summary judgment are DENIED. The parties are directed to appear to set a trial date.

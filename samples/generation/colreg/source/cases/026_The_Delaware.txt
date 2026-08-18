@@ -1,0 +1,9 @@
+THE DELAWARE
+161 U.S. 459 (1896)
+Source: https://www.law.cornell.edu/supremecourt/text/161/459
+
+This admiralty collision case concerned a starboard-hand collision between the steamer Talisman and the steamer Delaware. As bearing upon the proper interpretation of the applicable navigation rules, the Court observed that Rule 23 of the act "to regulate navigation upon the Great Lakes and their connecting and contributory waters," approved February 8, 1895 (28 Stat. 645) — a rule corresponding to the supervising inspectors' regulations and to Article 19 of the revised international regulations — adds the qualification that "the giving or answering a signal by a vessel required to keep her course shall not vary the duties or obligations of the respective vessels."
+
+The main fault charged upon the Talisman was that of not stopping and reversing when the failure of the Delaware to take measures to avoid her became apparent. The Court discussed The Britannia, 153 U.S. 130 (1894), also a case of a starboard-hand collision, in which the preferred steamer, the Beaconsfield, was held to have been in fault for stopping and reversing under similar circumstances, and examined the point at which the authorities diverge as to when a privileged vessel's duty to hold her course and speed gives way to a duty to take independent action to avoid collision.
+
+[The opinion proceeds to apply these principles to determine whether the Talisman was obligated to depart from the ordinarily applicable navigation rules once it became apparent that the Delaware was not taking appropriate action, and to apportion fault for the resulting collision accordingly.]

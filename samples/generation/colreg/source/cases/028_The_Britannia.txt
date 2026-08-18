@@ -1,0 +1,9 @@
+THE BRITANNIA. THE BEACONSFIELD.
+153 U.S. 130 (1894)
+Source: https://www.law.cornell.edu/supremecourt/text/153/130 ; https://supreme.justia.com/cases/federal/us/153/130/
+
+This admiralty case arose from a collision between the steamships Britannia and Beaconsfield. The libel alleged that the Britannia was running at too high a rate of speed for the place the vessels were in, without proper lookout or sufficient attention to her navigation, and without regard to the rules of navigation, and that the Beaconsfield was wholly without fault. An amended libel was subsequently filed containing a more detailed statement of the position and movements of the vessels at the time of the collision. The owners of the Britannia answered, denying fault on her part and alleging careless and improper management of the Beaconsfield as the real cause of the collision; they gave security and procured the discharge of their vessel. The owners of the Britannia then filed a petition against the Beaconsfield, again charging fault upon her and seeking assessment of the Britannia's own damages in the same suit. J.L. Cotton, master, and George Cleugh, owner, of the Beaconsfield, filed a joint libel against the Britannia to recover for loss of cargo.
+
+Held (all Justices concurring): the Britannia was in fault in running, at a place where she was liable to meet outward-going vessels, across the ebb tide in such a way that the current prevented her from answering her helm with promptness, and that such fault was sufficient to render her liable for the collision.
+
+[This case gave rise to the companion decision The Beaconsfield, 158 U.S. 303 (1895), addressing the resulting cargo-damage decree on remand.]
