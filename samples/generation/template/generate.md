@@ -2,11 +2,12 @@
 * Extract the text of Frankenstein to lingua primae
 
 ==Input files==
-$SOURCE_TEXT: frankenstein.txt (attached)
-$REFERENCE_DOCUMENT: Living_Knowledge___Springer___Journal.pdf  (attached)
-$SCHEMATIC_DIAGRAM: Language-Symbols.png (attached)
+* $SOURCE_TEXT: frankenstein.txt (attached)
+* $REFERENCE_DOCUMENT: Living_Knowledge___Springer___Journal.pdf  (attached)
+* $SCHEMATIC_DIAGRAM: Language-Symbols.png (attached)
 
 ==What is Lingua Primae==
+
 The attached research document discusses a knowledge encoding scheme that translates a given truth-apt proposition into one of 7 primitive language constructs. Study the document $REFERENCE_DOCUMENT for details.
 
 
@@ -19,6 +20,7 @@ The attached research document discusses a knowledge encoding scheme that transl
 * Write the output into a directory of file
 
 ==Format of Output==
+
 The format of the output is a tabular CSV file that can be imported into a metagraph database.
 
 The database has the following schema

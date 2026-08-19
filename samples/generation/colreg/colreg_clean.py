@@ -3,7 +3,7 @@
 clipped verb lemma 'prescrib'->'prescribe' (and -ib->-ibe). Merge, remap arc
 start/end/anchor, drop orphan arcs, keep value=mentions (summed on merge)."""
 import csv, os, re
-D = "colreg_output"
+D = "/sessions/amazing-awesome-faraday/mnt/outputs/colreg_output"
 DROP = {"ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "xi", "xii",
         "md", "li", "ll", "mm"}
 FIXMAP = {"prescrib": "prescribe", "describ": "describe", "subscrib": "subscribe",

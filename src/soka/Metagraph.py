@@ -77,8 +77,14 @@ class Metagraph:
         # Dedicated connection for raw SQL reads (JOINs, history queries)
         self.conn = sqlite3.connect(db_path)
 
+
+
     # ── Convenience properties ────────────────────────────────────────────────
 
+    @property
+    def graph(self):
+        return self._gdb
+    
     @property
     def _graph_id(self) -> int:
         return self._gdb.graph_id

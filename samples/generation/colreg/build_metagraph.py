@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+    #!/usr/bin/env python3
 """COLREG (1972 Collision Regulations) -> Lingua Primae metagraph.
 
 Authoritative encoding from the task spec (NOT the earlier 0-7 scheme):
@@ -13,7 +13,7 @@ Offline; Python stdlib only.
 import csv, json, os, re, sys, uuid
 from collections import Counter
 
-IN_PATH = "colreg.txt"
+IN_PATH = "opinions.txt"
 OUT_DIR = "colreg_output"
 
 # ============================ CLOSED-CLASS LEXICONS ======================== #

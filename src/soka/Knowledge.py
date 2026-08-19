@@ -74,6 +74,10 @@ class Knowledge:
         tpl = Path(__file__).resolve().parents[3] / "data" / "graph.s3db"
         return str(tpl) if tpl.is_file() else None
 
+    @property
+    def graph(self):
+        return self.metagraph().graph
+    
     def metagraph(self):
         """Return a Metagraph bound to this database for writes (lazy)."""
         if self._mg is None:
