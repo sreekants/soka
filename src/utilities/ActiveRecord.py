@@ -241,7 +241,10 @@ class ActiveRecord:
 				criteria -- Criteria to match for the objects
 		"""
 		c	= self.conn.cursor()
-		c.execute('SELECT id FROM {} WHERE {}'.format(self.table, criteria)  )
+		if criteria is None:
+			c.execute('SELECT id FROM {}'.format(self.table)  )
+		else:
+			c.execute('SELECT id FROM {} WHERE {}'.format(self.table, criteria)  )
 		idList	= []
 		for row in c:
 			idList.append( row[0] )

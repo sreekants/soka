@@ -73,10 +73,21 @@ def main():
     node = '' if len(sys.argv) < 2 else sys.argv[1]
     max_level = 2
 
+    if os.path.isfile('graph.s3db') == False:
+        print(f'ERROR: The file \'graph.s3db\' does not exist in the current directory.')
+        sys.exit(-1)
+
     kb = Knowledge('graph')
     G, nodemap, edgemap = build_graph(kb.graph)
 
-    node_id = find_node_id(nodemap, node)
+    if len(node):
+        node_id = find_node_id(nodemap, node)
+        if node_id is None:
+            print(f'ERROR: Cannot locate a node \'{node}\'.')
+            sys.exit(-1)
+    else:
+        node_id = None
+
     if node_id is not None:
         G, nodemap, edgemap = get_subgraph(G, node_id, max_level, nodemap, edgemap)
 

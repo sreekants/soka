@@ -91,7 +91,7 @@ class Vertex(MultiTableActiveObject):
 		return self.set_value( self.get_value()+value )
 
 class GraphDatabase:
-	def __init__(self, dbpath:str, graph_id=-1):
+	def __init__(self, dbpath:str, graph_id=None):
 		self.conn		= GraphDatabaseConnection(dbpath)
 		self.graph_id	= graph_id
 		self.db			= None
@@ -133,14 +133,11 @@ class GraphDatabase:
 
 		db = self.__get_db()
 
-		if guid == None:
+		if name is not None:
 			self.graph_id = db.get_unique_by('id', 'name', name)
-		else:
+		elif guid is not None:
 			self.graph_id = db.get_unique_by('id', 'guid', guid)
 
-		if self.graph_id == None:
-			return False
-		
 		return True
 
 	def close(self):
@@ -152,11 +149,17 @@ class GraphDatabase:
 		
 	def get_vertices(self):
 		rec = self.__get_vertex_model()
-		return rec.get_object_list( f'graph_id={self.graph_id}')
+		return rec.get_object_list(self.__graph_filter())
 
 	def get_arcs(self):
 		rec = self.__get_arc_model()
-		return rec.get_object_list( f'graph_id={self.graph_id}')
+		return rec.get_object_list(self.__graph_filter())
+	
+	def __graph_filter(self):
+		if self.graph_id is None:
+			return None
+		
+		return f'graph_id={self.graph_id}'
 
 	def get_vertex_props(self, table="vertex_props")->ActiveRecord:
 		return self.__getitem__(table)

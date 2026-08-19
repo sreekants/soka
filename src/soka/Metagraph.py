@@ -64,7 +64,7 @@ class Metagraph:
     >>> arc_id = mg.add_atomic(a)
     """
 
-    def __init__(self, db_path: str, graph_name: str = "soka") -> None:
+    def __init__(self, db_path: str, graph_name: str = None) -> None:
         self.db_path    = db_path
         self.graph_name = graph_name
 

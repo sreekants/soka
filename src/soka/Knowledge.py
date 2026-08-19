@@ -49,7 +49,7 @@ class Knowledge:
     """
 
     def __init__(self, name: str, template: Optional[str] = None,
-                 graph_name: str = "soka"):
+                 graph_name: str = None):
         self.path = _db_path(name)
         self.graph_name = graph_name
         if not os.path.exists(self.path):
